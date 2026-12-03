@@ -1,0 +1,80 @@
+---
+/**
+ * Makes sideways-scrolling tables and diagrams reachable by keyboard.
+ *
+ * Wide comparison tables and diagrams scroll horizontally on narrow screens.
+ * Without a tab stop, someone who can't use a mouse or touch has no way to
+ * scroll them (WCAG 2.1.1). Shiki's highlighted <pre> already has
+ * tabindex="0", so code blocks need no help.
+ *
+ * Only containers that actually overflow become focusable, so wide screens get
+ * no extra tab stops. A table's wrapper becomes a region labelled after the
+ * nearest heading (numbered when a heading has more than one table, so every
+ * region's name is unique). A diagram's <figure> only takes the tab stop: it
+ * is already a figure named by its caption, and ARIA doesn't allow a region
+ * role on it. A ResizeObserver keeps this right as the window is resized, the
+ * font loads or the sidebar folds, and a diagram is re-checked once Mermaid
+ * has replaced its text with the (wider) SVG.
+ */
+---
+
+<script>
+  import { EVT_DIAGRAMS } from '../lib/keys';
+
+  const SELECTOR = '.table-wrap, .figure';
+
+  function nearestHeading(el: HTMLElement): string {
+    let heading = '';
+    for (const h of document.querySelectorAll<HTMLElement>('main h2, main h3')) {
+      if (!(h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) break;
+      heading = h.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+    }
+    return heading;
+  }
+
+  // Tables grouped by the heading they sit under, so a label can say
+  // "Table 2 of 3" when one heading has several.
+  const tables = Array.from(document.querySelectorAll<HTMLElement>('.table-wrap'));
+  const headingOf = new Map(tables.map((t) => [t, nearestHeading(t)]));
+
+  function tableLabel(el: HTMLElement): string {
+    const caption = el.querySelector('caption')?.textContent?.trim();
+    if (caption) return caption;
+    const heading = headingOf.get(el) ?? '';
+    const group = tables.filter((t) => headingOf.get(t) === heading);
+    const n = group.length > 1 ? ` ${group.indexOf(el) + 1} of ${group.length}` : '';
+    return heading ? `Table${n}: ${heading}` : `Table${n}`;
+  }
+
+  function update(el: HTMLElement) {
+    const scrolls = el.scrollWidth > el.clientWidth + 1;
+    const managed = 'scrollRegion' in el.dataset;
+    const isTable = el.matches('.table-wrap');
+
+    if (scrolls && !managed && !el.hasAttribute('tabindex')) {
+      el.dataset.scrollRegion = '';
+      el.tabIndex = 0;
+      if (isTable) {
+        el.setAttribute('role', 'region');
+        el.setAttribute('aria-label', tableLabel(el));
+      }
+    } else if (!scrolls && managed) {
+      delete el.dataset.scrollRegion;
+      el.removeAttribute('tabindex');
+      if (isTable) {
+        el.removeAttribute('role');
+        el.removeAttribute('aria-label');
+      }
+    }
+  }
+
+  const regions = Array.from(document.querySelectorAll<HTMLElement>(SELECTOR));
+  const observer = new ResizeObserver((entries) => {
+    for (const entry of entries) update(entry.target as HTMLElement);
+  });
+  for (const el of regions) observer.observe(el);
+
+  // A rendered diagram is wider than its text definition without the figure
+  // itself changing size, which the ResizeObserver would not notice.
+  window.addEventListener(EVT_DIAGRAMS, () => regions.forEach(update));
+</script>

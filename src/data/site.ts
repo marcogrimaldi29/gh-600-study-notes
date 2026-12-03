@@ -82,7 +82,7 @@ export interface NotePage {
   skill?: number;
   /** Eyebrow shown on cards and page headers. */
   badge: string;
-  /** CSS custom property holding this page's accent colour. */
+  /** CSS custom property holding this page's accent colour, e.g. 'var(--s2)'. */
   accent: string;
   /** Card / meta description. */
   blurb: string;
@@ -231,6 +231,16 @@ export const GROUP_LABELS: Record<PageGroup, string> = {
 
 /** Pages that carry an exam weighting, in outline order. */
 export const SKILL_PAGES = PAGES.filter((p) => p.group === 'skills');
+
+/**
+ * Inline style for an element that carries a page's accent: the brand colour
+ * (--accent) for borders, bars and tints, plus its text-safe shade
+ * (--accent-text, the matching --sN-text token in global.css) for any text
+ * drawn in that colour, which has to reach 4.5:1 on its tinted background.
+ */
+export function accentStyle(accent: string): string {
+  return `--accent:${accent};--accent-text:${accent.replace(/\)$/, '-text)')}`;
+}
 
 export function pageBySlug(slug: string): NotePage | undefined {
   return PAGES.find((p) => p.slug === slug);

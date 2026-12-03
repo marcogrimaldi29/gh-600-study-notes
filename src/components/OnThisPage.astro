@@ -145,11 +145,22 @@ import Octicon from './Octicon.astro';
     update();
 
     /* ---------- collapse behaviour across the aside breakpoint ---------- */
+    // Docked beside the prose, the summary is only a heading: it can't be
+    // clicked, so it stays out of the Tab order too, where Enter would have
+    // folded the outline away with no visible way back.
+    const summary = details?.querySelector<HTMLElement>('summary');
+    const syncTab = () => {
+      if (!summary) return;
+      if (wide.matches) summary.tabIndex = -1;
+      else summary.removeAttribute('tabindex');
+    };
     const syncOpen = () => {
       if (!details) return;
       details.open = wide.matches;
+      syncTab();
     };
     wide.addEventListener('change', syncOpen);
+    syncTab();
 
     // On narrow screens, choosing a heading should close the card again.
     list.addEventListener('click', () => {

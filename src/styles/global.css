@@ -22,7 +22,7 @@
   --border-muted: #d8dee4;
   --text: #1f2328;
   --text-soft: #59636e;
-  --text-muted: #6e7781;
+  --text-muted: #636c76;    /* 5.0:1 on --surface; #6e7781 was 4.3:1 */
 
   --accent-blue: #0969da;
   --accent-green: #1a7f37;
@@ -30,6 +30,17 @@
   --accent-orange: #9a6700;
   --accent-red: #cf222e;
   --accent-cyan: #1b7c83;
+
+  /* Text-only shades of the accents (Primer's next step down). The brand
+     colours above stay on borders, bars, tints and icons; text drawn in an
+     accent colour uses these, so it keeps 4.5:1 on a 15% tint of its own
+     colour, with a background cloud behind it. */
+  --blue-text: #0550ae;
+  --green-text: #116329;
+  --purple-text: #6639ba;
+  --orange-text: #7d4e00;
+  --red-text: #a40e26;
+  --cyan-text: #136061;
 
   --header-bg: rgba(255, 255, 255, .85);
   --code-bg: var(--surface);
@@ -51,6 +62,16 @@
   --s6: var(--accent-red);     /* 6 Guardrails              */
   --s7: var(--accent-cyan);    /* Configuration reference   */
   --s8: var(--accent-orange);  /* Exam tips                 */
+  /* Their text-safe shades, passed as --accent-text by accentStyle() in site.ts. */
+  --s0-text: var(--blue-text);
+  --s1-text: var(--purple-text);
+  --s2-text: var(--green-text);
+  --s3-text: var(--cyan-text);
+  --s4-text: var(--orange-text);
+  --s5-text: var(--blue-text);
+  --s6-text: var(--red-text);
+  --s7-text: var(--cyan-text);
+  --s8-text: var(--orange-text);
 
   /* --- Shape and rhythm ---------------------------------------------- */
   --radius: 6px;              /* GitHub's everywhere radius              */
@@ -82,7 +103,7 @@ html[data-theme="dark"] {
   --border-muted: #21262d;
   --text: #e6edf3;
   --text-soft: #8b949e;
-  --text-muted: #6e7681;
+  --text-muted: #848d97;    /* 5.1:1 on --surface; #6e7681 was 3.8:1 */
 
   --accent-blue: #58a6ff;
   --accent-green: #3fb950;
@@ -90,6 +111,15 @@ html[data-theme="dark"] {
   --accent-orange: #d29922;
   --accent-red: #f85149;
   --accent-cyan: #39d2c0;
+
+  /* The dark accents already reach 4.5:1 on their tints, so text mostly uses them. */
+  --blue-text: var(--accent-blue);
+  --green-text: var(--accent-green);
+  --purple-text: var(--accent-purple);
+  --orange-text: var(--accent-orange);
+  /* Red is the exception: a step lighter, for 4.5:1 on its tint under a cloud. */
+  --red-text: #ff7b72;
+  --cyan-text: var(--accent-cyan);
 
   --header-bg: rgba(13, 17, 23, .85);
   --code-inline-bg: var(--surface-3);
@@ -271,6 +301,9 @@ img { max-width: 100%; }
   font: inherit; font-size: 15px; color: var(--text);
 }
 .sm-input::placeholder { color: var(--text-muted); }
+/* The input draws no outline of its own, so the row's rule turns accent blue
+   while the field has focus. */
+.sm-field:focus-within { border-bottom-color: var(--accent-blue); box-shadow: inset 0 -1px 0 var(--accent-blue); }
 .sm-input::-webkit-search-cancel-button { display: none; }
 .sm-close {
   flex: none; font-family: var(--mono); font-size: 11px;
@@ -304,7 +337,8 @@ img { max-width: 100%; }
 }
 .sm-results mark {
   background: color-mix(in srgb, var(--accent-orange) 30%, transparent);
-  color: inherit; border-radius: 3px; padding: 0 1px;
+  /* Full text colour: the soft snippet grey fell below 4.5:1 on the tint. */
+  color: var(--text); border-radius: 3px; padding: 0 1px;
 }
 .sm-foot {
   display: flex; gap: 16px; flex-wrap: wrap;
@@ -470,6 +504,8 @@ html[data-theme="light"] .theme-toggle .sun-icon .horizon { opacity: 0; }
   transition: background var(--fast), color var(--fast), border-color var(--fast);
 }
 .sb-link:hover { background: var(--surface-2); color: var(--text); text-decoration: none; }
+/* Drawn inside the link: the rail's overflow would clip an outside ring. */
+.sb-link:focus-visible { outline-offset: -2px; }
 .sb-link[aria-current="page"] {
   color: var(--text); font-weight: 500;
   border-left-color: var(--accent-blue);
@@ -507,20 +543,21 @@ html[data-theme="light"] .theme-toggle .sun-icon .horizon { opacity: 0; }
 /* GitHub Labels: rounded pills on a 15% tint of their colour. */
 .label {
   --label: var(--accent-blue);
+  --label-text: var(--blue-text);
   display: inline-flex; align-items: center; gap: 5px;
   font-size: 12px; font-weight: 500; line-height: 18px;
   padding: 1px 9px; border-radius: 2em; white-space: nowrap;
-  color: var(--label);
+  color: var(--label-text, var(--label));
   background: color-mix(in srgb, var(--label) 15%, transparent);
   border: 1px solid color-mix(in srgb, var(--label) 30%, transparent);
 }
 .label .octicon { width: 12px; height: 12px; }
-.label.l-green  { --label: var(--accent-green); }
-.label.l-purple { --label: var(--accent-purple); }
-.label.l-orange { --label: var(--accent-orange); }
-.label.l-red    { --label: var(--accent-red); }
-.label.l-cyan   { --label: var(--accent-cyan); }
-.label.l-accent { --label: var(--accent, var(--accent-blue)); }
+.label.l-green  { --label: var(--accent-green);  --label-text: var(--green-text); }
+.label.l-purple { --label: var(--accent-purple); --label-text: var(--purple-text); }
+.label.l-orange { --label: var(--accent-orange); --label-text: var(--orange-text); }
+.label.l-red    { --label: var(--accent-red);    --label-text: var(--red-text); }
+.label.l-cyan   { --label: var(--accent-cyan);   --label-text: var(--cyan-text); }
+.label.l-accent { --label: var(--accent, var(--accent-blue)); --label-text: var(--accent-text, var(--blue-text)); }
 .label.l-neutral { color: var(--text-soft); background: var(--surface-2); border-color: var(--border); }
 
 /* GitHub Counters: small neutral pills. */
@@ -560,6 +597,7 @@ html[data-theme="light"] .theme-toggle .sun-icon .horizon { opacity: 0; }
   color: var(--text-soft); transition: color var(--fast);
 }
 .otp-list a:hover { color: var(--text); text-decoration: none; }
+.otp-list a:focus-visible { outline-offset: -2px; }
 .otp-list a.otp-h3 { padding-left: 14px; font-size: 12.5px; }
 .otp-list a.active { color: var(--accent-blue); font-weight: 500; }
 
@@ -601,7 +639,7 @@ html[data-theme="light"] .theme-toggle .sun-icon .horizon { opacity: 0; }
   padding: 12px 18px; margin: 20px 0 8px;
   font-size: 14px; color: var(--text-soft);
 }
-.disclaimer strong:first-child { color: var(--accent-orange); }
+.disclaimer strong:first-child { color: var(--orange-text); }
 
 /* ===================== Page header ===================== */
 .breadcrumb {
@@ -631,12 +669,17 @@ html[data-theme="light"] .theme-toggle .sun-icon .horizon { opacity: 0; }
   margin: 40px 0 16px; padding-bottom: 8px;
   border-bottom: 1px solid var(--border);
 }
-.content h2 .num { color: var(--accent, var(--accent-blue)); font-family: var(--mono); font-weight: 600; margin-right: 10px; }
+.content h2 .num { color: var(--accent-text, var(--blue-text)); font-family: var(--mono); font-weight: 600; margin-right: 10px; }
 .content h3 { font-size: 20px; font-weight: 600; margin: 28px 0 12px; color: var(--accent-blue); }
 .content h4 { font-size: 16px; font-weight: 600; margin: 20px 0 8px; color: var(--text); }
 .content p { margin: 0 0 16px; }
 .content p, .content li { color: var(--text-soft); }
 .content strong { color: var(--text); font-weight: 600; }
+/* Links inside running text are underlined, so they never stand out by colour
+   alone (WCAG 1.4.1). Navigation, cards and buttons keep their own styling. */
+.content :is(p, li, dd, td) a, .callout a, .lead a, .disclaimer a, .issue-note a {
+  text-decoration: underline; text-underline-offset: .2em;
+}
 .content ul, .content ol { padding-left: 24px; margin: 0 0 16px; }
 .content li { margin: 6px 0; }
 .content li::marker { color: var(--text-muted); }
@@ -713,19 +756,20 @@ pre code { background: none; padding: 0; color: inherit; font-size: inherit; wor
 /* ===================== Callouts as GitHub Markdown alerts ===================== */
 .callout {
   --alert: var(--accent-blue);
+  --alert-text: var(--blue-text);
   margin: 20px 0; padding: 10px 16px;
   border-left: 3px solid var(--alert); border-radius: 0 var(--radius) var(--radius) 0;
   background: color-mix(in srgb, var(--alert) 7%, transparent);
   color: var(--text-soft);
 }
-.callout-note      { --alert: var(--accent-blue); }
-.callout-tip       { --alert: var(--accent-green); }
-.callout-important { --alert: var(--accent-purple); }
-.callout-warning   { --alert: var(--accent-orange); }
-.callout-caution   { --alert: var(--accent-red); }
+.callout-note      { --alert: var(--accent-blue);   --alert-text: var(--blue-text); }
+.callout-tip       { --alert: var(--accent-green);  --alert-text: var(--green-text); }
+.callout-important { --alert: var(--accent-purple); --alert-text: var(--purple-text); }
+.callout-warning   { --alert: var(--accent-orange); --alert-text: var(--orange-text); }
+.callout-caution   { --alert: var(--accent-red);    --alert-text: var(--red-text); }
 .callout .callout-title {
   display: flex; align-items: center; gap: 8px;
-  margin: 2px 0 6px; font-weight: 600; color: var(--alert);
+  margin: 2px 0 6px; font-weight: 600; color: var(--alert-text);
 }
 .content .callout p, .callout p { color: var(--text-soft); margin: 0 0 8px; }
 .callout > :last-child { margin-bottom: 2px; }
@@ -769,8 +813,12 @@ table.tbl tbody tr:hover td { background: color-mix(in srgb, var(--accent-blue) 
 
 /* ===================== Code ===================== */
 .code-block { position: relative; margin: 16px 0; }
+/* The chip sits on its own row above the code, right-aligned, rather than
+   over the code's top corner, where a long file name covered the first line
+   (and at 320px ran out of the block). It wraps anywhere if it has to. */
 .code-block .lang {
-  position: absolute; top: 8px; right: 10px; z-index: 1;
+  display: block; width: fit-content; max-width: 100%; margin: 0 0 6px auto;
+  overflow-wrap: anywhere;
   font-family: var(--mono); font-size: 11px; line-height: 18px;
   color: var(--text-soft); background: var(--surface-2);
   border: 1px solid var(--border); padding: 0 8px; border-radius: 2em;
@@ -805,7 +853,7 @@ ol.steps > li::before {
   width: 24px; height: 24px; border-radius: 50%;
   display: grid; place-items: center;
   font-family: var(--mono); font-size: 12px; font-weight: 600;
-  color: var(--accent, var(--accent-blue));
+  color: var(--accent-text, var(--blue-text));
   background: color-mix(in srgb, var(--accent, var(--accent-blue)) 15%, transparent);
   border: 1px solid color-mix(in srgb, var(--accent, var(--accent-blue)) 35%, transparent);
 }
@@ -875,7 +923,8 @@ html[data-theme="dark"] .float-btn, html[data-theme="dark"] .float-theme {
   --fab-border-hover: var(--text-soft);
   --fab-shadow: 0 1px 1px rgba(1, 4, 9, .4), 0 3px 6px rgba(1, 4, 9, .8);
   --fab-shadow-hover: 0 2px 4px rgba(1, 4, 9, .4), 0 8px 16px rgba(1, 4, 9, .6);
-  --fab-tip-bg: var(--text-muted);
+  /* Fixed rather than --text-muted, which is too light for white text. */
+  --fab-tip-bg: #656c76;
 }
 .float-top {
   --fab-bg: var(--accent-blue);
@@ -954,7 +1003,7 @@ html[data-theme="dark"] .float-top {
 .footer-inner { max-width: 1100px; margin: 0 auto 28px; display: flex; flex-wrap: wrap; gap: 32px 48px; }
 .footer-col { flex: 1 1 200px; min-width: 0; }
 .footer-col-author { flex: 2.2 1 320px; }
-.footer-inner h5 {
+.footer-inner h2 {
   font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em;
   color: var(--text-soft); margin: 0 0 10px;
 }
@@ -964,7 +1013,7 @@ html[data-theme="dark"] .float-top {
 .maintainer-badge {
   display: inline-flex; align-items: center; gap: 6px;
   font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
-  color: var(--accent-green); background: color-mix(in srgb, var(--accent-green) 12%, transparent);
+  color: var(--green-text); background: color-mix(in srgb, var(--accent-green) 12%, transparent);
   border: 1px solid color-mix(in srgb, var(--accent-green) 35%, transparent);
   padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;
 }
@@ -991,7 +1040,7 @@ html[data-theme="dark"] .float-top {
   border-radius: var(--radius); padding: 12px 16px; margin-top: 16px;
   font-size: 13px; color: var(--text-soft);
 }
-.star-cta strong { color: var(--accent-orange); }
+.star-cta strong { color: var(--orange-text); }
 .star-cta p { margin: 0 0 12px; line-height: 1.55; }
 .issue-note {
   background: color-mix(in srgb, var(--accent-blue) 8%, transparent);
@@ -1139,9 +1188,6 @@ html[data-theme="dark"] .float-top {
   .float-btn { right: 16px; }
   .float-top { bottom: 16px; }
   .float-home { bottom: 64px; }
-  .code-block .lang {
-    position: static; display: block; width: fit-content; margin: 0 0 6px auto;
-  }
 }
 
 /* ===================== Motion and print ===================== */

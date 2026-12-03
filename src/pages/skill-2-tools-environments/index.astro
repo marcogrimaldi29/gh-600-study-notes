@@ -475,7 +475,7 @@ const escalateStep = `- name: Escalate to maintainers
 
   <h3 id="mcp-allowlists">Configure MCP allow lists</h3>
   <p>Organizations have three levers, from coarse to fine:</p>
-  <ol class="steps" style="--accent:var(--s2)">
+  <ol class="steps" style="--accent:var(--s2);--accent-text:var(--s2-text)">
     <li><strong>The "MCP servers in Copilot" policy</strong> decides whether MCP servers can run at all in Copilot clients for Business and Enterprise users.</li>
     <li><strong>Registry-based restriction</strong> — "Restrict MCP access to registry servers": <em>Allow all</em> (any server) or <em>Registry only</em> (only servers in the configured registry; even local servers must be listed, with exactly matching IDs). The policy applies immediately.</li>
     <li><strong><code>managed-settings.json</code> allowlists</strong> — <code>allowedMcpServers</code> and <code>deniedMcpServers</code>, matching servers securely by name, URL or exact <code>stdio</code> command. This is the method GitHub now recommends.</li>
@@ -485,7 +485,7 @@ const escalateStep = `- name: Escalate to maintainers
 
   <div class="table-wrap">
     <table class="tbl t-orange">
-      <thead><tr><th></th><th>Custom registry restriction</th><th><code>managed-settings.json</code> allowlist</th></tr></thead>
+      <thead><tr><th><span class="visually-hidden">Aspect</span></th><th>Custom registry restriction</th><th><code>managed-settings.json</code> allowlist</th></tr></thead>
       <tbody>
         <tr><td>Release phase</td><td>Public preview, not prioritized</td><td>Generally available, recommended</td></tr>
         <tr><td>Matching</td><td>By name or ID only — users can bypass it by editing config files</td><td>By name, URL or exact command — secure matching</td></tr>
@@ -604,7 +604,7 @@ const escalateStep = `- name: Escalate to maintainers
   </ul>
 
   <h3 id="autonomous-actions">Enable autonomous actions: branches and pull requests</h3>
-  <ol class="steps" style="--accent:var(--s2)">
+  <ol class="steps" style="--accent:var(--s2);--accent-text:var(--s2-text)">
     <li><strong>Enable the agent</strong> — policy for Business/Enterprise, and the repository not opted out.</li>
     <li><strong>Give it a task</strong> — assign an issue to Copilot (it reacts 👀 and opens a draft PR), prompt it from the Agents tab, mention <code>@copilot</code> on a PR, delegate from the CLI with <code>/delegate</code> or an <code>&amp;</code> prefix, or call the API.</li>
     <li><strong>Let it work</strong> — it researches, plans, creates the branch, commits and pushes, validating with tests and linters in its environment.</li>

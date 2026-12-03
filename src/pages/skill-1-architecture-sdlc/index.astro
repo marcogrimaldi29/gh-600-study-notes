@@ -304,7 +304,7 @@ jobs:
 
   <div class="table-wrap">
     <table class="tbl t-violet">
-      <thead><tr><th></th><th>Option A — plan-first</th><th>Option B — plan + execution in one PR</th></tr></thead>
+      <thead><tr><th><span class="visually-hidden">Aspect</span></th><th>Option A — plan-first</th><th>Option B — plan + execution in one PR</th></tr></thead>
       <tbody>
         <tr><td>How it works</td><td>The PR (or session) contains only the plan; reviewers approve it; implementation follows</td><td>The PR carries a plan section and initial commits; the plan evolves with the code</td></tr>
         <tr><td>Validation happens</td><td><strong>Before</strong> any code is written</td><td>After code exists, but still before merge</td></tr>
@@ -323,7 +323,7 @@ jobs:
   </p>
 
   <h3 id="enforce-planning">Enforcing the planning boundary</h3>
-  <ol class="steps" style="--accent:var(--s1)">
+  <ol class="steps" style="--accent:var(--s1);--accent-text:var(--s1-text)">
     <li><strong>Capability boundary.</strong> Give the planning agent read-only tools (<code>tools: ["read", "search"]</code>) so it physically cannot modify files while planning.</li>
     <li><strong>Explicit handoff.</strong> Execution starts only after the plan is approved, through a deliberate transition to an implementation agent — a new session, a selected custom agent, or a <code>@copilot implement the approved plan</code> comment.</li>
     <li><strong>Tool gating in orchestrators.</strong> In automated pipelines, run planning with no write tools and enable them only once the plan is accepted.</li>

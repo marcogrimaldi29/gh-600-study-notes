@@ -389,7 +389,7 @@ const sdkEvents = `session.on((event) => {
   <h2 id="lifecycle"><span class="num">5.4</span> Manage the lifecycle of agents within multi-agent workflows</h2>
 
   <h3 id="add-agents">Add agents to existing workflows</h3>
-  <ol class="steps" style="--accent:var(--s5)">
+  <ol class="steps" style="--accent:var(--s5);--accent-text:var(--s5-text)">
     <li>Define the new agent's <strong>responsibility and scope</strong> so it does not overlap existing agents.</li>
     <li>Create the profile — <code>.github/agents/NAME.agent.md</code> for one repository, or the <code>agents/</code> folder of the organization's <code>.github</code> / <code>.github-private</code> repository for everyone.</li>
     <li>For organization or enterprise agents, <strong>test privately first</strong> in <code>.github/agents</code> of the <code>.github-private</code> repository (only usable from that repository), then release by moving it to the root <code>agents</code> folder.</li>
