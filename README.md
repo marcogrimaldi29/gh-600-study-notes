@@ -32,7 +32,7 @@ Every page carries diagrams, decision tables, configuration samples and exam-cav
 - **Two-rail navigation** — the page list on the left, and an **On this page** outline on the right that follows you as you scroll
 - **Light and dark mode**, switched by the sunrise brand mark that rises into a full sun
 - **Diagrams** that follow the active theme, and syntax-highlighted configuration samples
-- Designed for phones, tablets and laptops alike, with keyboard and screen-reader support
+- Designed for phones, tablets and laptops alike, with [keyboard and screen-reader support](.github/ACCESSIBILITY.md)
 
 ## 🤖 A Note on AI
 
