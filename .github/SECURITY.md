@@ -54,7 +54,7 @@ instead, starting it with **"Security: GH-600 Study Notes"** so it's easy to spo
 - **Automated scanner output** with no demonstrated impact on this site.
 - **An insecure pattern in the notes**, such as a workflow sample with broader `permissions:` than it needs, or an MCP
   configuration that hard-codes a token. That's a content issue, so it's welcome as a public issue. See the
-  [contributing guide](CONTRIBUTING.md).
+  [contributing guide](https://github.com/marcogrimaldi29/gh-600-study-notes/blob/main/.github/CONTRIBUTING.md).
 
 ## ⏱️ What to Expect
 
